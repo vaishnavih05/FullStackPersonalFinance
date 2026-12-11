@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import API from "../services/api";
+import AuthVisual from "./AuthVisual";
 import "./Auth.css";
 
 function Register({ onSwitch }) {
@@ -28,7 +29,6 @@ function Register({ onSwitch }) {
         setMessage("");
     };
 
-    // Password strength calculation
     const passwordStrength = () => {
         const password = form.password;
         let score = 0;
@@ -43,7 +43,6 @@ function Register({ onSwitch }) {
 
     const strength = passwordStrength();
 
-    // Registration
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -52,13 +51,10 @@ function Register({ onSwitch }) {
         setError("");
         setMessage("");
 
-        // Username validation: letters and spaces only
         const namePattern = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;
 
         if (!namePattern.test(form.username.trim())) {
-            setError(
-                "Username must contain only letters. Numbers and special characters are not allowed."
-            );
+            setError("Username must contain only letters. Numbers and special characters are not allowed.");
             return;
         }
 
@@ -106,7 +102,6 @@ function Register({ onSwitch }) {
         }
     };
 
-    // Icons
     const UserIcon = () => (
         <svg viewBox="0 0 24 24">
             <circle cx="12" cy="8" r="4" />
@@ -142,7 +137,11 @@ function Register({ onSwitch }) {
     return (
         <div className="auth-container register-container">
 
+            <AuthVisual />
+
             <div className="auth-card register-card">
+
+                <div className="form-label">GET STARTED TODAY</div>
 
                 <h1>Create Your Account</h1>
 
@@ -152,7 +151,6 @@ function Register({ onSwitch }) {
 
                 <form onSubmit={handleSubmit}>
 
-                    {/* Username */}
                     <label>Username</label>
 
                     <div className="auth-input-wrapper">
@@ -174,7 +172,6 @@ function Register({ onSwitch }) {
                         />
                     </div>
 
-                    {/* Password */}
                     <label>Create Password</label>
 
                     <div className="auth-input-wrapper">
@@ -203,10 +200,8 @@ function Register({ onSwitch }) {
                         </button>
                     </div>
 
-                    {/* Password Strength */}
                     {form.password && (
                         <div className="password-strength">
-
                             <div className="strength-bars">
                                 {[1, 2, 3, 4].map((item) => (
                                     <span
@@ -228,11 +223,9 @@ function Register({ onSwitch }) {
                                     "Strong"
                                 }
                             </small>
-
                         </div>
                     )}
 
-                    {/* Confirm Password */}
                     <label>Confirm Password</label>
 
                     <div className="auth-input-wrapper">
@@ -253,40 +246,28 @@ function Register({ onSwitch }) {
                         <button
                             type="button"
                             className="password-toggle"
-                            onClick={() =>
-                                setShowConfirmPassword(!showConfirmPassword)
-                            }
+                            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                             aria-label="Toggle confirm password visibility"
                         >
                             <EyeIcon visible={showConfirmPassword} />
                         </button>
                     </div>
 
-                    {/* Password Match */}
                     {form.confirmPassword && (
-                        <p
-                            className={
-                                form.password === form.confirmPassword
-                                    ? "password-match"
-                                    : "password-mismatch"
-                            }
-                        >
+                        <p className={
+                            form.password === form.confirmPassword
+                                ? "password-match"
+                                : "password-mismatch"
+                        }>
                             {form.password === form.confirmPassword
                                 ? "✓ Passwords match"
                                 : "✕ Passwords do not match"}
                         </p>
                     )}
 
-                    {/* Error and Success Messages */}
-                    {error && (
-                        <p className="auth-error">{error}</p>
-                    )}
+                    {error && <p className="auth-error">{error}</p>}
+                    {message && <p className="auth-success">{message}</p>}
 
-                    {message && (
-                        <p className="auth-success">{message}</p>
-                    )}
-
-                    {/* Register Button */}
                     <button
                         type="submit"
                         className="auth-submit register-submit"
@@ -301,9 +282,12 @@ function Register({ onSwitch }) {
 
                 </form>
 
+                <div className="auth-divider">
+                    <span>ALREADY A MEMBER?</span>
+                </div>
 
                 <p className="auth-switch">
-                    Welcome back!  
+                    Welcome back!
                     <span onClick={onSwitch}> Sign In</span>
                 </p>
 
@@ -312,7 +296,6 @@ function Register({ onSwitch }) {
                 </div>
 
             </div>
-
         </div>
     );
 }
